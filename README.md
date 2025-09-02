@@ -1,171 +1,199 @@
-# Get Started With Web3
+# 混合深度研究框架 (Hybrid Deep Research Framework)
+
+一个结合Plan-Execution宏观规划和ReAct-Agent微观执行优势的智能研究框架，支持多Agent协作进行复杂研究任务。
+
+## 🌟 核心特性
+
+### 1. 混合方法论
+- **宏观层面**: 使用Plan-Execution进行整体规划和任务分解
+- **微观层面**: 采用ReAct-Agent的灵活推理和动态执行
+- **协作机制**: 多Agent协同工作，各司其职
+
+### 2. 智能Agent系统
+- **PlannerAgent**: 负责任务规划和策略制定
+- **ReactExecutorAgent**: 执行具体任务，支持推理-行动循环
+- **专业化Agent**: 支持领域特定的研究能力
+- **协调器**: 管理Agent间的协作和任务分配
+
+### 3. 灵活的任务管理
+- 任务依赖关系处理
+- 动态优先级调整
+- 实时状态监控
+- 错误恢复机制
+
+## 🏗️ 架构设计
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                  HybridResearchFramework                    │
+├─────────────────────────────────────────────────────────────┤
+│  MultiAgentCoordinator                                      │
+│  ├─ PlannerAgent (宏观规划)                                  │
+│  │  └─ Plan-Execution 方法论                               │
+│  ├─ ReactExecutorAgent (微观执行)                           │
+│  │  └─ ReAct 推理-行动循环                                  │
+│  ├─ 专业化Agent                                             │
+│  │  ├─ WebSearchAgent                                       │
+│  │  ├─ DataAnalysisAgent                                    │
+│  │  ├─ ExpertConsultationAgent                             │
+│  │  └─ LLMIntegratedAgent                                   │
+│  └─ 任务调度和协调机制                                       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## 🚀 快速开始
+
+### 安装依赖
+```bash
+pip install -r requirements.txt
+```
+
+### 基础使用
+
+```python
+import asyncio
+from hybrid_research_framework import HybridResearchFramework
+
+async def main():
+    # 创建框架实例
+    framework = HybridResearchFramework()
+    
+    # 执行研究任务
+    result = await framework.conduct_research(
+        "分析2024年人工智能在医疗领域的最新应用"
+    )
+    
+    print(f"研究完成，成功率: {result['execution_report']['success_rate']:.1%}")
+
+asyncio.run(main())
+```
+
+### 高级使用
+
+```python
+from advanced_example import ResearchOrchestrator, LLMIntegratedAgent
+
+async def advanced_usage():
+    framework = HybridResearchFramework()
+    
+    # 添加专业Agent
+    llm_agent = LLMIntegratedAgent("llm_001", "gpt-4")
+    framework.add_custom_agent(llm_agent)
+    
+    # 使用研究编排器
+    orchestrator = ResearchOrchestrator(framework)
+    
+    # 执行结构化研究
+    report = await orchestrator.conduct_structured_research(
+        "technology_analysis",
+        "量子计算技术发展趋势"
+    )
+    
+    return report
+```
+
+## 📋 工作流程
+
+### 1. Plan-Execution (宏观规划)
+```
+用户输入 → PlannerAgent分析 → 生成执行计划 → 任务分解 → 依赖关系建立
+```
+
+### 2. ReAct-Agent (微观执行)
+```
+任务接收 → 推理分析 → 执行行动 → 观察结果 → 调整策略 → 循环迭代
+```
 
-[![GitHub stars](https://img.shields.io/github/stars/beihaili/Get-Started-with-Web3)](https://github.com/beihaili/Get-Started-with-Web3/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/beihaili/Get-Started-with-Web3)](https://github.com/beihaili/Get-Started-with-Web3/network/members)
-[![GitHub issues](https://img.shields.io/github/issues/beihaili/Get-Started-with-Web3)](https://github.com/beihaili/Get-Started-with-Web3/issues)
-[![GitHub license](https://img.shields.io/github/license/beihaili/Get-Started-with-Web3)](https://github.com/beihaili/Get-Started-with-Web3/blob/main/LICENSE)
-[![Contributors](https://img.shields.io/github/contributors/beihaili/Get-Started-with-Web3)](https://github.com/beihaili/Get-Started-with-Web3/graphs/contributors)
+### 3. 多Agent协作
+```
+任务分配 → Agent并行执行 → 结果汇总 → 协调优化 → 最终输出
+```
 
----
+## 🎯 使用场景
 
-自学入门 `Web3` 不是一件容易的事，作为一个刚刚入门 Web3 的新人，梳理一下最简单直观的 `Web3` 小白入门教程。整合开源社区优质资源，为大家从入门到精通 Web3 指路。每周更新 1-3 讲。
+### 学术研究
+- 文献综述和理论分析
+- 实证研究和数据分析
+- 跨学科研究协作
 
-## 📖 在线阅读
+### 商业分析
+- 市场研究和竞争分析
+- 技术趋势预测
+- 商业模式评估
 
-🌐 **[点击这里在线阅读](https://beihaili.github.io/Get-Started-with-Web3/)** — 更好的阅读体验，支持搜索和导航
+### 技术调研
+- 技术方案比较
+- 最佳实践研究
+- 创新技术评估
 
-## 🤝 联系我们
+## 🔧 自定义扩展
 
-欢迎关注我的推特：[@bhbtc1337](https://twitter.com/bhbtc1337)
+### 创建自定义Agent
 
-进入微信交流群请填表：[表格链接](https://forms.gle/QMBwL6LwZyQew1tX8)
+```python
+class MyCustomAgent(ReactExecutorAgent):
+    def __init__(self, agent_id: str):
+        super().__init__(agent_id, ["custom_capability"])
+    
+    async def _search_information(self, task: Task) -> Dict[str, Any]:
+        # 实现自定义搜索逻辑
+        return {"custom_result": "专业搜索结果"}
 
-文章开源在 GitHub：[Get-Started-with-Web3](https://github.com/beihaili/Get-Started-with-Web3)
+# 注册到框架
+framework = HybridResearchFramework()
+custom_agent = MyCustomAgent("custom_001")
+framework.add_custom_agent(custom_agent)
+```
 
-购买BTC/ETH/USDT 等加密货币推荐 [币安](https://www.binance.com/zh-CN)[注册链接](https://accounts.marketwebb.me/register?ref=39797374)
+### 集成外部API
 
----
+```python
+class APIIntegratedAgent(ReactExecutorAgent):
+    def __init__(self, agent_id: str, api_config: Dict):
+        super().__init__(agent_id, ["api_integration"])
+        self.api_config = api_config
+    
+    async def _search_information(self, task: Task) -> Dict[str, Any]:
+        # 集成真实的搜索API
+        # response = await call_external_api(task.description)
+        # return process_api_response(response)
+        pass
+```
 
-## 0. 如何入门区块链？
+## 📊 性能监控
 
-本仓库将从以下几个方面入手，由浅入深，帮助大家快速入门区块链，学习 Web3 的基础知识，以及 Web3 的应用。
+框架提供详细的性能监控和分析：
 
-## 🎭 比特币那些事儿
+- **任务执行统计**: 完成率、执行时间、错误率
+- **Agent性能分析**: 各Agent的工作效率和专业度
+- **协作效果评估**: Agent间协作的效果和优化建议
+- **资源使用情况**: 计算资源和时间的使用分析
 
-**致敬《明朝那些事儿》风格的比特币历史故事系列**
+## 🔄 扩展方向
 
-从哈耶克的疯癫预言到中本聪的神秘登场，从密码朋克的技术拼图到2008年的完美风暴。用生动有趣的语言，讲述比特币诞生前的思想史和技术史。
+### 1. 集成真实LLM
+- OpenAI GPT系列
+- Anthropic Claude
+- 开源模型（LLaMA、ChatGLM等）
 
-[**第 00 讲：引子 — 一束照进现实的理想之光**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/比特币那些事儿/00_引子：一束照进现实的理想之光.md)
+### 2. 外部工具集成
+- 搜索引擎API
+- 学术数据库
+- 专业工具和服务
 
-[**第 01 讲：创世纪 — 哈耶克的预言**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/比特币那些事儿/01_创世纪：哈耶克的预言.md)
+### 3. 高级协作模式
+- 层次化Agent组织
+- 动态团队组建
+- 跨领域知识融合
 
-[**第 02 讲：创世纪 — 乔姆的孤独方舟**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/比特币那些事儿/02_创世纪：乔姆的孤独方舟.md)
+## 📝 许可证
 
-[**第 03 讲：创世纪 — 密码朋克的技术拼图**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/比特币那些事儿/03_创世纪：密码朋克的技术拼图.md)
+MIT License
 
-[**第 04 讲：创世纪 — 2008时机成熟**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/比特币那些事儿/04_创世纪：2008时机成熟.md)
+## 🤝 贡献
 
-## 1. Web3 快速入门
+欢迎提交Issue和Pull Request来改进这个框架！
 
-[**第 01 讲：创建你的第一个 Web3 身份**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/01_Web3QuickStart/01_FirstWeb3Identity/README.MD)
+## 📞 联系方式
 
-[**第 02 讲：进行你的第一笔 Web3 交易**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/01_Web3QuickStart/02_FirstWeb3Transaction/README.MD)
-
-[**第 03 讲：构建你的第一个 Web3 DApp**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/01_Web3QuickStart/03_FirstWeb3Dapp/README.MD)
-
-[**第 04 讲：有用的 Web3 站点**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/01_Web3QuickStart/04_UsefulWeb3Sites/README.MD)
-
-[**第 05 讲：发行你的第一个代币**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/01_Web3QuickStart/05_LaunchYourFirstToken/README.MD)
-
-## 2. 比特币技术入门
-
-[**第 01 讲：比特币概述**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/02_GetStartedWithBitcoin/01_Overview/README.MD)
-
-[**第 02 讲：比特币钱包**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/02_GetStartedWithBitcoin/02_BitcoinWallet/README.MD)
-
-[**第 03 讲：比特币核心节点**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/02_GetStartedWithBitcoin/03_BitcoinCore/README.MD)
-
-[**第 04 讲：比特币 RPC 应用开发**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/02_GetStartedWithBitcoin/04_BitcoinRPC/README.MD)
-
-[**第 05 讲：比特币 UTXO 归集与低费率转账**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/02_GetStartedWithBitcoin/05_BitcoinUTXOConsolidator/README.MD)
-
-## 3. 以太坊入门
-
-[**第 01 讲：以太坊概述**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/03_GetStartedWithEtherum/01_Overview/README.MD)
-
-## 4. DeFi 入门
-
-[**第 01 讲：DeFi 入门路径和资源**](https://github.com/beihaili/Get-Started-with-Web3/tree/main/04_GetStartedWithDeFi)
-
-## 5. Web3 思考集合
-
-[**Web3 原则**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/Web3Thoughts/01_Principles/README.MD)
-
-[**为什么区块链是必须的？《主权个人》读书笔记**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/Web3Thoughts/02_WhyBlockchainIsNecessary/README.MD)
-
-[**区块链彩蛋解读指南：b10c...eb5d 玩了哪些「梗」？**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/Web3Thoughts/03_TheCoolestTransactionOnBitcoin/README.MD)
-
-## 6. Web3 工作机会
-
-[**工作机会和面试技巧**](https://github.com/beihaili/Get-Started-with-Web3/blob/main/Web3WorkOpportunities/README.md)
-
-## 7. 研究报告
-
-[**BSC 链上的攻击：为何发生及其潜在的危害**](/OurResearch/Search01_BscAttack/README.md)
-
----
-
-## 📢 加入我们的开源社区！
-
-> **Web3的世界需要你的声音和智慧！**
-
-无论你是区块链专家还是刚入门的新人，我们都欢迎你的贡献！这个项目旨在成为社区共同创建的知识库，集思广益，共同成长。
-
-### 为什么要贡献？
-
-- **分享你的专业知识**：每个人都有独特的经验和见解
-- **提升你的影响力**：你的贡献将帮助全球的Web3学习者
-- **完善你的作品集**：开源贡献是简历和个人品牌的重要资产
-- **加入Web3先行者社区**：与志同道合的贡献者建立联系
-
-不必担心贡献的规模——无论是修复一个错别字，添加一篇教程，还是改进代码，每一点贡献都很宝贵！我们相信多元化的声音能创造出更全面、更有价值的Web3学习资源。
-
-**立即行动！** 查看我们的[贡献指南](#如何贡献)，找到适合你的参与方式！
-
-## 贡献者
-
-感谢所有为这个项目做出贡献的人！
-
-<a href="https://github.com/beihaili/Get-Started-with-Web3/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=beihaili/Get-Started-with-Web3&t=1717826094" />
-</a>
-
-<!-- 由 contrib.rocks 提供支持 -->
-
-## 如何贡献
-
-我们欢迎并感谢任何形式的贡献，无论是修复错别字、改进文档、添加新内容还是提出建议。以下是参与贡献的步骤：
-
-1. Fork 这个仓库
-2. 创建你的特性分支 (`git checkout -b feature/amazing-contribution`)
-3. 提交你的更改 (`git commit -m 'Add some amazing contribution'`)
-4. 推送到分支 (`git push origin feature/amazing-contribution`)
-5. 开启一个 Pull Request
-
-### 贡献指南
-
-- **内容贡献**：如果你想添加新的学习资源、教程或指南，请确保内容准确、清晰且对初学者友好。
-- **代码示例**：提供的代码示例应该简洁、易懂，并尽可能包含注释。
-- **文档改进**：欢迎修复文档中的错误或提出改进建议。
-- **翻译**：帮助我们将内容翻译成其他语言，让更多人受益。
-
-### 行为准则
-
-参与贡献即表示您同意遵守我们的行为准则：
-
-- 尊重所有参与者，不论经验水平、性别、性取向、残疾、种族或宗教信仰。
-- 使用友好和包容的语言。
-- 接受建设性批评，并把社区最佳利益放在首位。
-- 在讨论中保持专业和尊重。
-
-## 联系我们
-
-如果你有任何问题、建议或反馈，可以通过以下方式与我们联系：
-
-- **GitHub Issues**: [提交问题](https://github.com/beihaili/Get-Started-with-Web3/issues)
-- **Twitter**: [@bhbtc1337](https://twitter.com/bhbtc1337)
-- **微信交流群**: [填表加入](https://forms.gle/QMBwL6LwZyQew1tX8)
-- **在线阅读**: [GitHub Pages](https://beihaili.github.io/Get-Started-with-Web3/)
-
-## 许可证
-
-本项目采用 [MIT 许可证](https://github.com/beihaili/Get-Started-with-Web3/blob/main/LICENSE)。
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=beihaili/Get-Started-with-Web3&type=Date)](https://star-history.com/#beihaili/Get-Started-with-Web3&Date)
-
----
-
-<p align="center">由 ❤️ 的区块链爱好者们共同开发和维护</p>
+如有问题或建议，请通过GitHub Issues联系我们。
