@@ -1,0 +1,17 @@
+# 混合深度研究框架依赖
+asyncio>=3.4.3
+dataclasses>=0.8
+typing>=3.7.4
+datetime>=4.3
+logging>=0.4.9.6
+enum34>=1.1.10
+json>=2.0.9
+
+# 可选依赖（用于扩展功能）
+# requests>=2.28.0  # 用于HTTP请求和API调用
+# beautifulsoup4>=4.11.0  # 用于网页内容解析
+# pandas>=1.5.0  # 用于数据分析
+# numpy>=1.21.0  # 用于数值计算
+# matplotlib>=3.5.0  # 用于数据可视化
+# openai>=1.0.0  # 用于集成OpenAI API
+# anthropic>=0.3.0  # 用于集成Anthropic API
